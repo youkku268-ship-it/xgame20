@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-Game2.0 — Компьютерный клуб в Тюмени</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+        :root {
+            --bg: #070709;
+            --surface: rgba(255, 255, 255, 0.03);
+            --text: #FFFFFF;
+            --text-muted: #8B8B9E;
+            --neon-pink: #FF2E93;
+            --neon-cyan: #00F0FF;
+            --neon-purple: #B026FF;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, .logo, .btn, .nav-link { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+
+        /* --- ХЕДЕР --- */
+        header { position: fixed; top: 0; left: 0; width: 100%; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(7, 7, 9, 0.8); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); }
+        .logo { font-size: 26px; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
+        .header-right { display: flex; align-items: center; gap: 25px; }
+        .phone { font-size: 18px; color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .phone:hover { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        .btn { background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink)); color: #fff; padding: 10px 25px; border-radius: 5px; font-weight: 700; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; font-size: 15px; box-shadow: 0 0 15px rgba(255, 46, 147, 0.3); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 0 25px rgba(255, 46, 147, 0.6); }
+
+        /* --- ГЕРОЙ --- */
+        .hero { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: center; padding: 0 5%; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat; opacity: 0.3; filter: saturate(1.5) contrast(1.2); }
+        .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #070709 0%, rgba(7,7,9,0.6) 60%, rgba(7,7,9,0) 100%); z-index: -1; }
+        
+        .hero-content { max-width: 800px; z-index: 1; }
+        .badges { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .badge { background: rgba(255,255,255,0.05); backdrop-filter: blur(5px); padding: 8px 18px; border-radius: 50px; border: 1px solid var(--border); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .badge .star { color: #FFD700; font-size: 16px; }
+        .badge .award { color: var(--neon-cyan); }
+
+        .hero h1 { font-size: clamp(50px, 8vw, 100px); line-height: 0.95; margin-bottom: 25px; }
+        .hero h1 .gradient { background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+        .hero p { font-size: 18px; color: var(--text-muted); max-width: 500px; margin-bottom: 40px; }
+        .hero-stats { display: flex; gap: 40px; margin-top: 50px; }
+        .stat { display: flex; flex-direction: column; }
+        .stat .num { font-family: 'Rajdhani', sans-serif; font-size: 32px; font-weight: 700; color: #fff; }
+        .stat .label { font-size: 12px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; }
+
+        /* --- ТАРИФЫ --- */
+        .pricing { padding: 100px 5%; position: relative; }
+        .section-title { font-size: 42px; text-align: center; margin-bottom: 15px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; font-size: 16px; }
+        
+        .tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
+        .tab { background: var(--surface); border: 1px solid var(--border); padding: 12px 30px; border-radius: 8px; color: var(--text-muted); font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .tab.active, .tab:hover { background: rgba(255, 46, 147, 0.1); border-color: var(--neon-pink); color: #fff; box-shadow: 0 0 15px rgba(255, 46, 147, 0.2); }
+
+        .grid-zone { display: none; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .grid-zone.active { display: grid; }
+        
+        .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 30px; transition: 0.3s; position: relative; overflow: hidden; }
+        .price-card:hover { background: rgba(255,255,255,0.05); border-color: rgba(255, 46, 147, 0.4); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .price-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--neon-cyan); opacity: 0; transition: 0.3s; }
+        .price-card:hover::before { opacity: 1; }
+        
+        .price-card h4 { font-size: 22px; margin-bottom: 5px; color: #fff; }
+        .price-card .time { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+        .price-card .amount { font-family: 'Rajdhani', sans-serif; font-size: 36px; font-weight: 700; color: var(--neon-pink); margin-bottom: 20px; }
+        .price-card .amount small { font-size: 16px; color: var(--text-muted); font-family: 'Inter', sans-serif; }
+        .price-card .features { font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 15px; margin-top: 15px; }
+        .price-card .features span { display: block; margin-bottom: 5px; }
+
+        /* --- ФОРМА --- */
+        .booking { padding: 100px 5%; background: linear-gradient(180deg, var(--bg) 0%, #0F0F14 100%); }
+        .booking-wrapper { max-width: 900px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; position: relative; }
+        .booking-wrapper::before { content: ''; position: absolute; top: -1px; left: 10%; width: 80%; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent); }
+        
+        .booking-info h2 { font-size: 36px; margin-bottom: 20px; }
+        .booking-info p { color: var(--text-muted); margin-bottom: 30px; }
+        .contact-item { display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start; }
+        .contact-item .icon { color: var(--neon-cyan); font-size: 20px; }
+        .contact-item .text strong { display: block; color: #fff; font-size: 15px; margin-bottom: 4px; }
+        .contact-item .text span { color: var(--text-muted); font-size: 14px; }
+
+        .booking-form form { display: flex; flex-direction: column; gap: 15px; }
+        .booking-form input, .booking-form select { padding: 15px; border-radius: 8px; border: 1px solid var(--border); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; font-family: 'Inter', sans-serif; transition: 0.3s; }
+        .booking-form input:focus, .booking-form select:focus { outline: none; border-color: var(--neon-pink); box-shadow: 0 0 10px rgba(255, 46, 147, 0.2); }
+        .booking-form button { margin-top: 10px; padding: 16px; font-size: 16px; }
+
+        /* --- ФУТЕР --- */
+        footer { text-align: center; padding: 40px 5%; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px; }
+        footer .brand { font-family: 'Rajdhani', sans-serif; font-size: 24px; color: #fff; margin-bottom: 10px; }
+        footer .brand span { color: var(--neon-pink); }
+
+        /* --- АДАПТИВ --- */
+        @media (max-width: 900px) {
+            .booking-wrapper { grid-template-columns: 1fr; padding: 30px 20px; gap: 40px; }
+            .hero h1 { font-size: 48px; }
+            .hero-stats { gap: 20px; }
+            header { flex-direction: column; gap: 15px; padding: 15px; }
+            .header-right { width: 100%; justify-content: space-between; }
+            .hero { padding-top: 100px; }
+            .tabs { gap: 10px; }
+            .tab { padding: 10px 15px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">X-GAME<span>2.0</span></div>
+        <div class="header-right">
+            <a href="tel:+79920873464" class="phone">+7 (992) 087-34-64</a>
+            <a href="#booking" class="btn">Забронировать</a>
+        </div>
+    </header>
+
+    <!-- ГЕРОЙ -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="badges">
+                <div class="badge"><span class="star">★</span> 5.0 · 119 оценок</div>
+                <div class="badge"><span class="award">🏆</span> Хорошее место 2026</div>
+                <div class="badge">🕹️ Круглосуточно</div>
+            </div>
+            <h1>Твоя арена.<br><span class="gradient">Твои правила.</span></h1>
+            <p>Компьютерный клуб X-Game2.0 в Тюмени. Мощное железо, комфортные зоны и атмосфера настоящего киберспорта. Ждём тебя 24/7.</p>
+            <a href="#pricing" class="btn" style="font-size: 18px; padding: 16px 40px;">Выбрать тариф</a>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="num">5.0</span>
+                    <span class="label">Рейтинг Яндекс</span>
+                </div>
+                <div class="stat">
+                    <span class="num">24/7</span>
+                    <span class="label">Работаем всегда</span>
+                </div>
+                <div class="stat">
+                    <span class="num">3</span>
+                    <span class="label">Игровые зоны</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТАРИФЫ -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Тарифы и зоны</h2>
+        <p class="section-subtitle">Выбери свою зону и количество часов. Цены указаны за одно место.</p>
+
+        <div class="tabs">
+            <button class="tab active" data-zone="common">Общий зал</button>
+            <button class="tab" data-zone="boost">BOOST</button>
+            <button class="tab" data-zone="vip">VIP зал</button>
+        </div>
+
+        <!-- ОБЩИЙ ЗАЛ -->
+        <div class="grid-zone active" id="zone-common">
+            <div class="price-card">
+                <h4>1 час</h4>
+                <div class="time">Будни / Выходные</div>
+                <div class="amount">100 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Стандартное место</span>
+                    <span>✔ Доступ к играм</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>3 часа</h4>
+                <div class="time">Дневной / Ночной</div>
+                <div class="amount">200 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Стандартное место</span>
+                    <span>✔ Доступ к играм</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>5 часов</h4>
+                <div class="time">Дневной / Ночной</div>
+                <div class="amount">250 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Стандартное место</span>
+                    <span>✔ Доступ к играм</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>Пакет "GOOD DAY"</h4>
+                <div class="time">10 часов (10:00–20:00)</div>
+                <div class="amount">500 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Дневной пакет</span>
+                    <span>✔ Стандартное место</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOOST -->
+        <div class="grid-zone" id="zone-boost">
+            <div class="price-card">
+                <h4>1 час</h4>
+                <div class="time">BOOST зона</div>
+                <div class="amount">110 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Улучшенное место</span>
+                    <span>✔ Приоритет входа</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>5 часов</h4>
+                <div class="time">Дневной / Ночной</div>
+                <div class="amount">300 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Улучшенное место</span>
+                    <span>✔ Приоритет входа</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>10 часов</h4>
+                <div class="time">Пакет "GOOD DAY" (10:00–20:00)</div>
+                <div class="amount">600 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Дневной пакет</span>
+                    <span>✔ Улучшенное место</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>10 часов</h4>
+                <div class="time">Ночной пакет (22:00–08:00)</div>
+                <div class="amount">600 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Ночной пакет</span>
+                    <span>✔ Улучшенное место</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIP -->
+        <div class="grid-zone" id="zone-vip">
+            <div class="price-card">
+                <h4>1 час</h4>
+                <div class="time">VIP зал</div>
+                <div class="amount">130 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ VIP место</span>
+                    <span>✔ Максимальный комфорт</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>5 часов</h4>
+                <div class="time">VIP зал</div>
+                <div class="amount">350 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ VIP место</span>
+                    <span>✔ Максимальный комфорт</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>10 часов</h4>
+                <div class="time">Пакет "GOOD DAY" (10:00–20:00)</div>
+                <div class="amount">750 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Дневной пакет</span>
+                    <span>✔ VIP место</span>
+                </div>
+            </div>
+            <div class="price-card">
+                <h4>10 часов</h4>
+                <div class="time">Ночной пакет (22:00–08:00)</div>
+                <div class="amount">700 <small>₽</small></div>
+                <div class="features">
+                    <span>✔ Ночной пакет</span>
+                    <span>✔ VIP место</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА -->
+    <section class="booking" id="booking">
+        <div class="booking-wrapper">
+            <div class="booking-info">
+                <h2>Забронировать<br>место</h2>
+                <p>Оставьте заявку, и мы свяжемся с вами для подтверждения брони. Работаем круглосуточно.</p>
+                
+                <div class="contact-item">
+                    <div class="icon">📍</div>
+                    <div class="text">
+                        <strong>Адрес</strong>
+                        <span>г. Тюмень, ул. Мельникайте, 55 (цокольный этаж)</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📞</div>
+                    <div class="text">
+                        <strong>Телефон</strong>
+                        <span>+7 (992) 087-34-64</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">🕒</div>
+                    <div class="text">
+                        <strong>Режим работы</strong>
+                        <span>Круглосуточно, без выходных</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="booking-form">
+                <!-- ЗАМЕНИ ПОЧТУ НИЖЕ НА СВОЮ -->
+                <form action="https://formsubmit.co/youkku268@gmail.com method="POST">
+                    <input type="hidden" name="_subject" value="Новая бронь в X-Game2.0!">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://yandex.ru/maps/-/CXgkuK5C"> 
+                    
+                    <input type="text" name="Имя" placeholder="Ваше имя" required>
+                    <input type="tel" name="Телефон" placeholder="Ваш телефон" required>
+                    
+                    <select name="Зона" required>
+                        <option value="" disabled selected>Выберите зону</option>
+                        <option value="Общий зал">Общий зал</option>
+                        <option value="BOOST">BOOST</option>
+                        <option value="VIP">VIP зал</option>
+                    </select>
+                    
+                    <input type="date" name="Дата" required>
+                    <input type="time" name="Время" required>
+                    
+                    <button type="submit" class="btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="brand">X-GAME<span>2.0</span></div>
+        <p>г. Тюмень, ул. Мельникайте, 55 (цокольный этаж)</p>
+        <p>Круглосуточно · +7 (992) 087-34-64</p>
+        <p style="margin-top: 20px; font-size: 12px; color: #555;">Демо-лендинг для ознакомления.</p>
+    </footer>
+
+    <script>
+        // Переключение тарифов
+        const tabs = document.querySelectorAll('.tab');
+        const zones = document.querySelectorAll('.grid-zone');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Убираем активный класс у всех
+                tabs.forEach(t => t.classList.remove('active'));
+                zones.forEach(z => z.classList.remove('active'));
+
+                // Добавляем активный класс нажатой кнопке
+                tab.classList.add('active');
+                // Показываем соответствующую зону
+                const targetZone = document.getElementById('zone-' + tab.dataset.zone);
+                if (targetZone) targetZone.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
